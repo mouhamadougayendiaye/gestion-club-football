@@ -1,0 +1,50 @@
+{
+  "realm" : "club-football",
+  "users" : [ {
+    "id" : "f94faf66-9d9f-4f0f-9112-0eccbbfff666",
+    "username" : "admin-club",
+    "firstName" : "Admin",
+    "lastName" : "Club",
+    "email" : "admin@club.com",
+    "emailVerified" : true,
+    "enabled" : true,
+    "createdTimestamp" : 1777029628344,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "6a1f74e4-3685-485c-8fe1-02fcc8b1fcce",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1777029689189,
+      "secretData" : "{\"value\":\"CzUl7yQ5IBJf7cSgpSscvp1mlmcqnGyi8Wqo/feo+kw=\",\"salt\":\"Yr3AeeRU6VTWbW2Iopu9Kw==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "ADMIN", "default-roles-club-football" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "bffad960-9667-4af4-af5a-d28e2cdb05be",
+    "username" : "user-club",
+    "firstName" : "User",
+    "lastName" : "Club",
+    "email" : "user@club.com",
+    "emailVerified" : true,
+    "enabled" : true,
+    "createdTimestamp" : 1777030119217,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "592aac60-6bdf-459f-a936-2f93e4e19a4c",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1777030139484,
+      "secretData" : "{\"value\":\"wQtH4/jZkSAFh7rzpjQuQwz/s/qkN1iOpM/jqf/PQQQ=\",\"salt\":\"2n7dg9qSuiN9AlTJlfGC0Q==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-club-football", "USER" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  } ]
+}

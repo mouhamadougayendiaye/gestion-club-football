@@ -1,0 +1,5 @@
+/* Reset minimal. MUI gere le reste via CssBaseline.
+   On supprime les styles Vite par defaut (centrage, largeur fixe) qui entrent en conflit avec MUI. */
+body {
+  margin: 0;
+}
