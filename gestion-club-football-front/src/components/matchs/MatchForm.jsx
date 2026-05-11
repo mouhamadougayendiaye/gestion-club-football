@@ -54,10 +54,8 @@ export default function MatchForm({ open, mode, initialMatch, onClose, onSuccess
         dateMatch: initialMatch.dateMatch ?? '',
         lieu: initialMatch.lieu ?? '',
         statut: initialMatch.statut ?? '',
-        // Le DTO ne fournit pas entraineurId -> on retrouvera via match nom+prenom plus bas.
-        entraineurId: '',
-        // Le DTO ne fournit pas typeMatch a ce stade dans MatchResponseDTO -> a verifier en debug.
-        // Temporairement chaine vide ; l'utilisateur devra le re-selectionner.
+        // entraineurId et typeMatch viennent maintenant directement du DTO (backend #5 corrige).
+        entraineurId: initialMatch.entraineurId != null ? String(initialMatch.entraineurId) : '',
         typeMatch: initialMatch.typeMatch ?? '',
       })
     } else {
@@ -67,26 +65,6 @@ export default function MatchForm({ open, mode, initialMatch, onClose, onSuccess
     activeMutation.reset()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, mode, initialMatch])
-
-  // Match d'entraineur par nom+prenom apres chargement.
-  // Quand entraineurId sera dans le DTO (cf TODO backend), on simplifiera.
-  useEffect(() => {
-    if (
-      mode === 'edit' &&
-      initialMatch?.entraineurNom &&
-      initialMatch?.entraineurPrenom &&
-      entraineurs.length > 0
-    ) {
-      const match = entraineurs.find(
-        (e) =>
-          e.nom === initialMatch.entraineurNom &&
-          e.prenom === initialMatch.entraineurPrenom
-      )
-      if (match) {
-        setFormData((prev) => ({ ...prev, entraineurId: String(match.id) }))
-      }
-    }
-  }, [mode, initialMatch, entraineurs])
 
   const handleChange = (field) => (e) => {
     setFormData((prev) => ({ ...prev, [field]: e.target.value }))

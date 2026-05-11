@@ -61,7 +61,8 @@ export default function TransfertForm({
         clubDestination: initialTransfert.clubDestination ?? '',
         duree: String(initialTransfert.duree ?? ''),
         type: initialTransfert.type ?? '',
-        joueurId: '', // resolu plus bas via match nom+prenom
+        // joueurId vient maintenant directement du DTO (backend #9 corrige).
+        joueurId: initialTransfert.joueurId != null ? String(initialTransfert.joueurId) : '',
       })
     } else {
       setFormData(EMPTY_FORM)
@@ -70,25 +71,6 @@ export default function TransfertForm({
     activeMutation.reset()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, mode, initialTransfert])
-
-  // Resolution joueurId via nom+prenom apres chargement des joueurs.
-  useEffect(() => {
-    if (
-      mode === 'edit' &&
-      initialTransfert?.joueurNom &&
-      initialTransfert?.joueurPrenom &&
-      joueurs.length > 0
-    ) {
-      const match = joueurs.find(
-        (j) =>
-          j.nom === initialTransfert.joueurNom &&
-          j.prenom === initialTransfert.joueurPrenom
-      )
-      if (match) {
-        setFormData((prev) => ({ ...prev, joueurId: String(match.id) }))
-      }
-    }
-  }, [mode, initialTransfert, joueurs])
 
   const handleChange = (field) => (e) => {
     const value = e.target.value

@@ -78,10 +78,8 @@ export default function JoueurForm({
         numero: initialJoueur.numero ?? '',
         poste: initialJoueur.poste ?? '',
         situation: initialJoueur.situation ?? '',
-        // equipeId n'est pas dans la response DTO -> on le retrouve via equipeNom.
-        // Ce mapping est imparfait (cf README/issue) ; on ameliorera plus tard.
-        // Pour l'instant : on cherche par nom dans la liste des equipes.
-        equipeId: '',
+        // equipeId est maintenant directement dans la response DTO (backend #2 corrige).
+        equipeId: initialJoueur.equipeId != null ? String(initialJoueur.equipeId) : '',
       })
     } else {
       setFormData(EMPTY_FORM)
@@ -90,17 +88,6 @@ export default function JoueurForm({
     activeMutation.reset() // efface l'eventuelle erreur d'une tentative precedente
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, mode, initialJoueur])
-
-  // En mode edit, une fois les equipes chargees, on retrouve l'equipeId a partir de equipeNom.
-  // POURQUOI un effet separe ? equipes est asynchrone, peut arriver apres l'effet ci-dessus.
-  useEffect(() => {
-    if (mode === 'edit' && initialJoueur?.equipeNom && equipes.length > 0) {
-      const match = equipes.find((e) => e.nom === initialJoueur.equipeNom)
-      if (match) {
-        setFormData((prev) => ({ ...prev, equipeId: String(match.id) }))
-      }
-    }
-  }, [mode, initialJoueur, equipes])
 
   // === Helper : changement de champ ===
   // factory : retourne un onChange dedie. handleChange('nom') = onChange du champ nom.
